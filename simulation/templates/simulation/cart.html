@@ -1,0 +1,52 @@
+{% extends 'simulation/base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2>Your Cart</h2>
+    <p>Review items before checking out</p>
+</div>
+
+<div class="glass" style="padding: 2rem;">
+    {% if cart_count == 0 %}
+    <div style="text-align: center; padding: 3rem;">
+        <h3>Your cart is currently empty</h3>
+        <a href="{% url 'menu' %}" class="btn btn-primary" style="margin-top: 1.5rem;">Browse Menu</a>
+    </div>
+    {% else %}
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th style="text-align: right;">Price</th>
+                <th style="text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in cart_items %}
+            <tr>
+                <td style="font-weight: 600;">{{ entry.item.get_name }}</td>
+                <td>{{ entry.item.get_category }}</td>
+                <td style="text-align: right; font-weight: 800;">₹{{ entry.item.get_price }}</td>
+                <td style="text-align: center;">
+                    <form action="{% url 'remove_from_cart' entry.index %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.9rem;">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="cart-summary">
+        <div class="summary-box glass">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span style="color: var(--primary-color);">₹{{ subtotal }}</span>
+            </div>
+            <a href="{% url 'checkout' %}" class="btn btn-primary" style="width: 100%; text-align: center; font-size: 1.1rem;">Proceed to Checkout</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

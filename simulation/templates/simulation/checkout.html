@@ -1,0 +1,69 @@
+{% extends 'simulation/base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2>Checkout</h2>
+    <p>Complete your order securely</p>
+</div>
+
+<div class="glass" style="max-width: 600px; margin: 0 auto; padding: 2.5rem;">
+    <form method="post" action="{% url 'checkout' %}">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="customer_name">Customer Name</label>
+            <input type="text" id="customer_name" name="customer_name" class="form-control" placeholder="Guest">
+        </div>
+        
+        <div class="form-group">
+            <label for="order_type">Order Type</label>
+            <select id="order_type" name="order_type" class="form-control" onchange="toggleFields()" required>
+                <option value="1">DineIn</option>
+                <option value="2">Takeaway</option>
+                <option value="3">Delivery</option>
+            </select>
+        </div>
+        
+        <div class="form-group" id="table_field">
+            <label for="table_no">Table Number</label>
+            <input type="number" id="table_no" name="table_no" placeholder="Enter Table Number(1-20)" class="form-control" min="1" max="20"  value="1">
+        </div>
+        
+        <div class="form-group" id="address_field" style="display: none;">
+            <label for="address">Delivery Address</label>
+            <input type="text" id="address" name="address" class="form-control" placeholder="Enter delivery address...">
+        </div>
+        
+        <div class="form-group">
+            <label for="discount_type">Apply Discount</label>
+            <select id="discount_type" name="discount_type" class="form-control">
+                {% for key, disc in discounts.items %}
+                <option value="{{ key }}">{{ disc.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; margin-top: 1rem;">
+            Place Order ({{ cart_count }} items)
+        </button>
+    </form>
+</div>
+
+<script>
+    function toggleFields() {
+        const type = document.getElementById('order_type').value;
+        const tableField = document.getElementById('table_field');
+        const addressField = document.getElementById('address_field');
+        
+        if (type === '1') {
+            tableField.style.display = 'block';
+            addressField.style.display = 'none';
+        } else if (type === '2') {
+            tableField.style.display = 'none';
+            addressField.style.display = 'none';
+        } else if (type === '3') {
+            tableField.style.display = 'none';
+            addressField.style.display = 'block';
+        }
+    }
+</script>
+{% endblock %}

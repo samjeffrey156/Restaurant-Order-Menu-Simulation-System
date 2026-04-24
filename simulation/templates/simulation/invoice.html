@@ -1,0 +1,69 @@
+{% extends 'simulation/base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2>Order Confirmed!</h2>
+    <p>Your digital invoice is ready.</p>
+</div>
+
+<div class="glass invoice-box">
+    <div class="invoice-header">
+        <h3>I N V O I C E</h3>
+        <p style="color: var(--text-secondary); margin-top: 0.5rem;">Your satisfaction is our priority</p>
+    </div>
+    
+    <div class="invoice-details">
+        <div>
+            <strong>Order #:</strong> {{ bill.order_id }}<br>
+            <strong>Date:</strong> {{ bill.timestamp }}
+        </div>
+        <div style="text-align: right;">
+            <strong>Customer:</strong> {{ bill.customer }}<br>
+            <strong>Type:</strong> {{ bill.order_type }}
+        </div>
+    </div>
+    
+    <div class="invoice-items">
+        <h4 style="margin-bottom: 1rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">Items Ordered</h4>
+        {% for item in bill.items %}
+        <div class="invoice-item-row">
+            <span>{{ item.name }}</span>
+            <span>₹{{ item.price }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="invoice-totals">
+        <div class="total-row">
+            <span>Subtotal</span>
+            <span>₹{{ bill.subtotal }}</span>
+        </div>
+        
+        {% if bill.extra_amt %}
+        <div class="total-row">
+            <span>{{ bill.extra_label }}</span>
+            <span>₹{{ bill.extra_amt }}</span>
+        </div>
+        {% endif %}
+        
+        {% if bill.discount_amt %}
+        <div class="total-row">
+            <span>{{ bill.discount }}</span>
+            <span style="color: var(--primary-color);">-₹{{ bill.discount_amt }}</span>
+        </div>
+        {% endif %}
+        
+        <div class="total-row grand">
+            <span>TOTAL DUE</span>
+            <span>₹{{ bill.total }}</span>
+        </div>
+
+        <div class="thank-you">
+            <h3>Thank You!</h3>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 3rem;">
+        <a href="{% url 'menu' %}" class="btn btn-primary">Place Another Order</a>
+    </div>
+</div>
+{% endblock %}

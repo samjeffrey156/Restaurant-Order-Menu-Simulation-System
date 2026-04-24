@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Restaurant Order & Menu Simulation System{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <nav class="navbar glass">
+        <div class="Logo">
+            <a href="{% url 'home' %}">Home Page</a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'menu' %}">Menu</a>
+            <a href="{% url 'cart' %}" class="cart-icon">
+                Cart ({{ request.session.cart|length|default:"0" }})
+            </a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
